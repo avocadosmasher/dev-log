@@ -5,7 +5,7 @@ status: completed
 startDate: 2026-05-07
 tags: ["astro", "claude-code", "side-project"]
 draft: false
-githubUrl: "https://github.com/rdd0426/dev-log"
+githubUrl: "https://github.com/avocadosmasher/dev-log"
 ---
 
 ## 2026-05-07

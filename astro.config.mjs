@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://rdd0426.github.io',
+  site: 'https://avocadosmasher.github.io',
   base: '/dev-log',
   output: 'static',
 });
