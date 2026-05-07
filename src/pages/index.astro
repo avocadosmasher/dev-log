@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const allProjects = await getCollection('projects', ({ data }) => !data.draft);
+const projects = allProjects.sort(
+  (a, b) => b.data.startDate.getTime() - a.data.startDate.getTime()
+);
+
+const statusLabel = { active: '진행중', completed: '완료', paused: '중단' };
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout title="프로젝트">
+  <div style="margin-bottom: 48px;">
+    <h1 style="font-size: 2rem; margin-bottom: 8px;">프로젝트 로그</h1>
+    <p style="color: var(--text-muted);">Claude Code 바이브 코딩 작업 기록</p>
+  </div>
+
+  <div style="display: grid; gap: 16px;">
+    {projects.map((project) => (
+      <a
+        href={`${base}projects/${project.id}`}
+        style="display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; transition: border-color 0.15s, background 0.15s; text-decoration: none; color: inherit;"
+        onmouseover="this.style.borderColor='var(--accent)';this.style.background='var(--surface-hover)'"
+        onmouseout="this.style.borderColor='var(--border)';this.style.background='var(--surface)'"
+      >
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 0;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap;">
+              <span style="font-size: 1.1rem; font-weight: 600;">{project.data.name}</span>
+              <span class={`badge badge-${project.data.status}`}>{statusLabel[project.data.status]}</span>
+            </div>
+            {project.data.description && (
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">{project.data.description}</p>
+            )}
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              {project.data.tags.map(tag => <span class="tag">{tag}</span>)}
+            </div>
+          </div>
+          <div style="text-align: right; flex-shrink: 0;">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">
+              {project.data.startDate.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' })}
+            </div>
+            {(project.data.githubUrl || project.data.liveUrl) && (
+              <div style="margin-top: 8px; display: flex; gap: 8px; justify-content: flex-end;">
+                {project.data.githubUrl && <span style="font-size: 0.75rem; color: var(--accent);">GitHub →</span>}
+                {project.data.liveUrl && <span style="font-size: 0.75rem; color: var(--accent);">Live →</span>}
+              </div>
+            )}
+          </div>
+        </div>
+      </a>
+    ))}
+  </div>
+
+  {projects.length === 0 && (
+    <div style="text-align: center; color: var(--text-muted); padding: 80px 0;">
+      아직 기록된 프로젝트가 없습니다.
+    </div>
+  )}
+</Layout>

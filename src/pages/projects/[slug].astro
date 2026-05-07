@@ -1,0 +1,83 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+
+const statusLabel = { active: '진행중', completed: '완료', paused: '중단' };
+---
+
+<Layout title={project.data.name} description={project.data.description}>
+  <div style="margin-bottom: 8px;">
+    <a href={import.meta.env.BASE_URL} style="font-size: 0.85rem; color: var(--text-muted);">← 전체 프로젝트</a>
+  </div>
+
+  <div style="margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--border);">
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap;">
+      <h1 style="font-size: 1.8rem;">{project.data.name}</h1>
+      <span class={`badge badge-${project.data.status}`}>{statusLabel[project.data.status]}</span>
+    </div>
+
+    {project.data.description && (
+      <p style="color: var(--text-muted); margin-bottom: 16px;">{project.data.description}</p>
+    )}
+
+    <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px;">
+      {project.data.tags.map(tag => <span class="tag">{tag}</span>)}
+    </div>
+
+    <div style="display: flex; gap: 16px; font-size: 0.85rem; color: var(--text-muted); flex-wrap: wrap;">
+      <span>시작: {project.data.startDate.toLocaleDateString('ko-KR')}</span>
+      {project.data.githubUrl && (
+        <a href={project.data.githubUrl} target="_blank">GitHub →</a>
+      )}
+      {project.data.liveUrl && (
+        <a href={project.data.liveUrl} target="_blank">Live →</a>
+      )}
+    </div>
+  </div>
+
+  <div class="log-content">
+    <Content />
+  </div>
+</Layout>
+
+<style is:global>
+  .log-content h2 {
+    font-size: 1rem;
+    color: var(--accent);
+    font-family: var(--font-mono, monospace);
+    margin: 32px 0 12px;
+    padding: 8px 12px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+  }
+
+  .log-content h2:first-child { margin-top: 0; }
+
+  .log-content p {
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.7;
+  }
+
+  .log-content strong {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-right: 4px;
+  }
+</style>

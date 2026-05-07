@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NonInteractive -Command \"$date = Get-Date -Format 'yyyy-MM-dd'; $cwd = Get-Location; $projectName = Split-Path $cwd -Leaf; Write-Host \\\"`n[dev-log] 세션 종료 - $date\\\" -ForegroundColor Cyan; Write-Host \\\"작업 기록하려면: cd C:\\\\Users\\\\user\\\\Desktop\\\\dev-log && .\\\\scripts\\\\new-entry.ps1\\\" -ForegroundColor Gray\""
+          }
+        ]
+      }
+    ]
+  }
+}
