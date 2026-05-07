@@ -8,7 +8,7 @@ const projects = allProjects.sort(
 );
 
 const statusLabel = { active: '진행중', completed: '완료', paused: '중단' };
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <Layout title="프로젝트">
@@ -20,7 +20,7 @@ const base = import.meta.env.BASE_URL;
   <div style="display: grid; gap: 16px;">
     {projects.map((project) => (
       <a
-        href={`${base}projects/${project.id}`}
+        href={`${base}/projects/${project.id}`}
         style="display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; transition: border-color 0.15s, background 0.15s; text-decoration: none; color: inherit;"
         onmouseover="this.style.borderColor='var(--accent)';this.style.background='var(--surface-hover)'"
         onmouseout="this.style.borderColor='var(--border)';this.style.background='var(--surface)'"
